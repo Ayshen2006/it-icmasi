@@ -1,0 +1,1000 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>İT icması</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky header, left navigation, center feed, right trending column; collapses to one column on phones */
+:root{
+ --bg:#060a14;--bg2:#0a1020;--panel:#0e1629;--panel2:#131d36;--line:#1d2a4a;--line2:#2a3a63;
+ --fg:#e8edff;--mute:#a9b5d8;--blue:#4c8dff;--blue-d:#2f6fe0;--purple:#a57bff;--purple-bg:#171232;--purple-line:#35296a;
+ --good:#34d399;--warn:#f5b042;--bad:#f87171;
+ --font:'Inter','Noto Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+ --maxw:1280px;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--font);margin:0;padding-block:0 40px}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg2);z-index:60}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* header */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg2);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:14px;padding-block:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}
+.mark{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;font-weight:700;letter-spacing:.02em;color:#fff}
+.lt{display:flex;flex-direction:column;line-height:1.15}
+.lt b{font-size:16px;letter-spacing:.08em}
+.lt small{color:var(--mute);font-size:11.5px}
+.search{flex:1 1 240px;max-width:520px;position:relative;min-width:0}
+.search .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.search input{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:9px 12px 9px 38px}
+.hr{display:flex;align-items:center;gap:8px;margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line2);background:var(--panel2);border-radius:8px;padding:8px 14px;font-weight:500;cursor:pointer;min-height:38px}
+.btn:hover{border-color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#04122c;font-weight:600}
+.btn.primary:hover{background:#6ba1ff}
+.btn.small{padding:5px 10px;min-height:30px;font-size:13px}
+.btn.danger{border-color:#5b2630;color:var(--bad)}
+.btn.wide{width:100%}
+.icon-btn{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);cursor:pointer}
+.icon-btn:hover{border-color:var(--blue)}
+.badge-n{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--purple);color:#10082a;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;font-size:14px}
+.av.lg{width:72px;height:72px;font-size:28px}
+.av.sm{width:26px;height:26px;font-size:12px}
+.panel{position:absolute;top:calc(100% + 6px);right:max(16px,calc((100vw - var(--maxw))/2 + 16px));width:min(360px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:8px;max-height:70vh;overflow:auto;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.panel h4{margin:6px 8px;font-size:13px;color:var(--mute);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.pi{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;cursor:pointer;font-size:14px}
+.pi:hover{background:var(--panel2)}
+.pi.unread{background:#101c3a}
+.pi small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.empty-s{padding:14px 10px;color:var(--mute);font-size:14px}
+/* layout */
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr) 300px;gap:20px;padding-block:20px}
+.side,.aside{min-width:0;align-self:start;position:sticky;top:calc(72px + env(safe-area-inset-top,0px))}
+.nav,.cats{display:flex;flex-direction:column;gap:2px}
+.nl{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--mute);font-size:14.5px;white-space:nowrap}
+.nl:hover{background:var(--panel);color:var(--fg)}
+.nl.on{background:var(--panel2);color:var(--fg);box-shadow:inset 2px 0 0 var(--blue)}
+.nl .cnt{margin-left:auto;font-size:12px;color:var(--mute)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.side-title{margin:18px 10px 6px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);font-weight:600}
+main{min-width:0}
+.phead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:22px;margin:0;text-wrap:balance;line-height:1.25}
+h2{font-size:18px;margin:0 0 10px;text-wrap:balance}
+h3{margin:0;font-size:17px;line-height:1.35;text-wrap:balance}
+.sub{color:var(--mute);margin:3px 0 0;font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.seg-g{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:3px;flex-wrap:wrap}
+.sb{background:none;border:0;border-radius:7px;padding:6px 11px;font-size:13.5px;color:var(--mute);cursor:pointer}
+.sb.on{background:var(--panel2);color:var(--fg)}
+.feed{display:flex;flex-direction:column;gap:10px}
+.card{display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.card:hover{border-color:var(--line2)}
+.vcol{display:flex;flex-direction:column;align-items:center;gap:2px;width:38px;flex:none}
+.sc{font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.vbtn{display:grid;place-items:center;width:30px;height:28px;border-radius:6px;border:0;background:none;color:var(--mute);cursor:pointer}
+.vbtn:hover{background:var(--panel2);color:var(--fg)}
+.vbtn.on{color:var(--blue)}
+.vbtn.on .ic{fill:currentColor}
+.cbody{min-width:0;flex:1}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-bottom:5px}
+.meta .au{color:var(--fg);font-weight:500}
+.meta .au:hover{color:var(--blue)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:99px;border:1px solid var(--line2);font-size:12px;color:var(--fg)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.badge .ic{width:14px;height:14px}
+.badge.ok{background:#0d2a22;color:var(--good);border:1px solid #14543f}
+.badge.q{background:#2a2410;color:var(--warn);border:1px solid #5a4a16}
+.badge.pin{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-line)}
+.badge.best{background:#0d2a22;color:var(--good);border:1px solid #14543f}
+.badge.op{background:#10224a;color:var(--blue);border:1px solid #1f3f80}
+.cbody h3 a:hover{color:var(--blue)}
+.snip{margin:6px 0 8px;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.cfoot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.act{display:inline-flex;align-items:center;gap:6px;background:none;border:0;border-radius:7px;padding:5px 9px;color:var(--mute);font-size:13px;cursor:pointer}
+.act:hover{background:var(--panel2);color:var(--fg)}
+.act.on{color:var(--blue)}
+.act.on .ic.fl{fill:currentColor}
+.act.dg:hover{color:var(--bad)}
+.empty{background:var(--panel);border:1px dashed var(--line2);border-radius:10px;padding:30px 18px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--fg);font-size:16px;margin-bottom:4px}
+.empty .btn{margin-top:12px}
+/* post page */
+.post{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;gap:16px}
+.post h1{margin:6px 0 10px}
+.ptext{overflow-wrap:anywhere;font-size:15.5px}
+.ptext pre,.cm-body pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font:13px/1.5 var(--mono);margin:10px 0}
+.ptext code,.cm-body code{font-family:var(--mono);font-size:.9em;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.ptext pre code,.cm-body pre code{background:none;border:0;padding:0}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-size:14px;margin-bottom:10px}
+.back:hover{color:var(--fg)}
+.sect{margin-top:24px}
+.sect h2 .n{color:var(--mute);font-weight:500}
+.cm{margin-top:12px}
+.cm-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cm.isbest>.cm-box{border-color:#14543f;background:#0a1d1b}
+.cm-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-bottom:6px}
+.cm-head .au{color:var(--fg);font-weight:600}
+.cm-body{overflow-wrap:anywhere}
+.cm-actions{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px;margin-left:-8px}
+.cm-kids{margin-left:16px;padding-left:14px;border-left:1px solid var(--line)}
+.cm-kids.flat{margin-left:0;padding-left:0;border-left:0}
+.hidden-cm{color:var(--mute);font-size:14px}
+/* composer, quick etiquette */
+.composer{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.comp-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.tg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:none;border-radius:99px;padding:4px 11px;font-size:13px;color:var(--mute);cursor:pointer}
+.tg.qe-t.on{border-color:var(--purple);color:var(--purple);background:var(--purple-bg)}
+.tg.pl-t.on{border-color:var(--blue);color:var(--blue);background:#0f1d3a}
+.qe{background:var(--purple-bg);border:1px solid var(--purple-line);border-radius:10px;padding:10px;margin-bottom:8px}
+.qe-head{display:flex;flex-direction:column;gap:2px;margin-bottom:8px;font-size:13px}
+.qe-head b{color:var(--purple)}
+.qe-head span{color:var(--mute)}
+.qe-tabs,.qe-chips{display:flex;flex-wrap:wrap;gap:6px}
+.qe-tabs{margin-bottom:8px}
+.qt{border:1px solid var(--purple-line);background:none;border-radius:99px;padding:3px 11px;font-size:12.5px;color:var(--mute);cursor:pointer}
+.qt.on{background:var(--purple);border-color:var(--purple);color:#13082e;font-weight:600}
+.qc{border:1px solid var(--purple-line);background:#1d1740;border-radius:8px;padding:6px 10px;font-size:13.5px;cursor:pointer;text-align:left}
+.qc:hover{border-color:var(--purple)}
+.cin{width:100%;resize:vertical;min-height:90px;background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:10px 12px}
+.polite{margin-top:8px;background:#0f1d3a;border:1px solid #274a8a;border-radius:10px;padding:10px 12px;font-size:14px}
+.pl-title{display:flex;align-items:center;gap:7px;font-weight:600;color:var(--blue)}
+.polite p{margin:6px 0}
+.pl-orig{color:var(--mute);text-decoration:line-through}
+.pl-sug{color:var(--fg)}
+.pl-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pl-note{color:var(--mute);font-size:12.5px}
+.comp-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.hint{color:var(--mute);font-size:12.5px}
+/* aside cards */
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.box h4{margin:0 0 10px;font-size:14px;display:flex;align-items:center;gap:8px}
+.tr{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.tr:first-of-type{border-top:0}
+.tr .no{color:var(--mute);font-variant-numeric:tabular-nums;width:16px;flex:none}
+.tr small{display:block;color:var(--mute);font-size:12px}
+.tr a:hover{color:var(--blue)}
+.tip{background:var(--purple-bg);border-color:var(--purple-line)}
+.tip h4{color:var(--purple)}
+.tip p{margin:0 0 8px;font-size:14px;color:var(--fg)}
+.link{color:var(--blue);font-size:13.5px}
+.link:hover{text-decoration:underline}
+/* rules, profile */
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;gap:12px}
+.rule .no{width:28px;height:28px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;color:var(--blue);font-weight:700;font-size:13px;flex:none}
+.rule b{display:block;margin-bottom:2px}
+.rule span{color:var(--mute);font-size:14px}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.ba div{border-radius:8px;padding:10px 12px;font-size:14px}
+.ba .bad{background:#2a1218;border:1px solid #5b2630}
+.ba .good{background:#0d2a22;border:1px solid #14543f}
+.ba small{display:block;color:var(--mute);margin-bottom:3px}
+.prof{display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;flex-wrap:wrap}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:110px}
+.stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:13px}
+.mini{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+.mini:hover{border-color:var(--line2)}
+.mini small{color:var(--mute);display:block}
+/* modal, toast, forms */
+.ov{position:fixed;inset:0;background:rgba(3,6,14,.74);z-index:100;display:flex;align-items:center;justify-content:center;overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.modal{width:100%;max-width:640px;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:20px;max-height:100%;overflow:auto}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.mhead h2{margin:0}
+label{display:block;font-size:13.5px;font-weight:500;margin:12px 0 5px}
+input[type=text],input[type=password],select,textarea.fi{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:9px 12px}
+textarea.fi{resize:vertical;min-height:140px}
+.err{color:var(--bad);font-size:13.5px;min-height:20px;margin:8px 0 0}
+.note{color:var(--mute);font-size:12.5px;margin:12px 0 0}
+.ck{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:400}
+.ck input{width:auto}
+.radio{display:flex;align-items:center;gap:8px;font-weight:400;margin:6px 0}
+.radio input{width:auto}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:10px 16px;z-index:120;max-width:calc(100vw - 32px);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.foot{color:var(--mute);font-size:13px;padding-block:10px 20px;text-align:center}
+@media (max-width:1080px){
+ .layout{grid-template-columns:200px minmax(0,1fr)}
+ .aside{grid-column:2;position:static}
+}
+@media (max-width:820px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .side{position:static;display:block;overflow-x:auto}
+ .nav,.cats{flex-direction:row;gap:6px;overflow-x:auto;padding-bottom:6px}
+ .nl{border:1px solid var(--line);background:var(--panel)}
+ .side-title{margin:8px 2px 6px}
+ .aside{grid-column:1}
+ .rules,.ba{grid-template-columns:minmax(0,1fr)}
+ .panel{right:max(16px,env(safe-area-inset-right,0px))}
+}
+@media (max-width:640px){
+ .lt small{display:none}
+ .search{order:3;flex-basis:100%;max-width:none}
+ .newpost span{display:none}
+ .newpost{padding:8px 11px}
+ .card{padding:12px;gap:10px}
+ .post{flex-direction:column;padding:14px}
+ .post .vcol{flex-direction:row;width:auto}
+ .cm-kids{margin-left:8px;padding-left:10px}
+ h1{font-size:20px}
+}
+/* ---- UI refinements: larger targets, clearer hierarchy, calmer spacing ---- */
+.hdr .wrap{padding-block:12px;gap:16px}
+.side,.aside{top:calc(86px + env(safe-area-inset-top,0px))}
+.layout{gap:24px;padding-block:24px}
+.btn,.icon-btn,.sb,.tg,.qt,.act,.vbtn,.nl,.qc,.card,.pi{transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
+.btn{min-height:42px;padding:9px 16px;border-radius:10px}
+.btn.small{min-height:34px;padding:6px 12px}
+.btn:active{transform:translateY(1px)}
+.icon-btn{width:42px;height:42px;border-radius:10px}
+.search input,input[type=text],input[type=password],select,textarea.fi,.cin{font-size:16px;border-radius:10px;padding:11px 14px}
+.search input{padding-left:40px}
+.search input:focus,input[type=text]:focus,input[type=password]:focus,select:focus,textarea.fi:focus,.cin:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(76,141,255,.25)}
+.cin{min-height:110px;line-height:1.5}
+.mark{width:40px;height:40px;border-radius:11px}
+.nl{padding:10px 12px;font-size:15px;border-radius:10px}
+.side-title{margin:22px 12px 8px}
+h1{font-size:25px}
+.sub{font-size:15px}
+.phead{margin-bottom:18px}
+.filters{margin-bottom:16px}
+.sb{padding:8px 13px;font-size:14px}
+.feed{gap:12px}
+.card{position:relative;padding:16px 18px;gap:16px;border-radius:12px;cursor:pointer}
+.card:hover{border-color:var(--blue);background:var(--panel2)}
+.card h3{font-size:18px}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.card .vbtn,.card .meta a,.card .act{position:relative;z-index:2}
+.snip{font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vcol{width:44px}
+.vbtn{width:38px;height:36px;border-radius:8px}
+.vbtn:hover{background:var(--line);color:var(--blue)}
+.sc{font-size:15px}
+.meta{font-size:13.5px;gap:8px 10px}
+.chip,.badge{padding:3px 10px;font-size:12.5px}
+.act{min-height:36px;padding:7px 12px;font-size:14px;border-radius:8px}
+.post{padding:22px;border-radius:14px}
+.ptext{line-height:1.7;max-width:72ch}
+.sect{margin-top:28px}
+.cm{margin-top:14px}
+.cm-box{padding:14px 16px;border-radius:12px}
+.cm-body{line-height:1.65}
+.cm-kids{margin-left:18px;padding-left:16px}
+.composer{padding:14px;border-radius:12px}
+.tg{padding:6px 13px;font-size:13.5px}
+.qe{padding:12px;border-radius:12px}
+.qe-chips,.qe-tabs{gap:8px}
+.qt{padding:6px 13px;font-size:13.5px}
+.qc{padding:8px 13px;font-size:14px;min-height:38px}
+.polite{padding:12px 14px;border-radius:12px}
+.box{padding:16px;border-radius:14px}
+.rule{padding:16px}
+.modal{padding:24px;border-radius:16px}
+.ov{backdrop-filter:blur(4px)}
+label{margin:14px 0 6px}
+.hero{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,#0f1b3d,#1a1340);border:1px solid var(--line2);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+.hero h2{margin:0 0 4px;font-size:20px}
+.hero p{margin:0;color:var(--mute);font-size:15px;max-width:46ch}
+.hero-a{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:820px){
+ .nl{flex:none;padding:8px 14px}
+ .nav,.cats{scrollbar-width:none}
+ .side-title{margin:12px 2px 8px}
+}
+@media (max-width:640px){
+ .reg-b{display:none}
+ .card{padding:14px;gap:10px}
+ .vcol{width:36px}
+ .vbtn{width:34px}
+ .post{padding:16px}
+ .modal{padding:18px}
+ h1{font-size:22px}
+ .hero{padding:16px}
+ .hero-a{width:100%}
+ .hero-a .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<header class="hdr"><div class="wrap">
+ <a class="logo" href="#ana" aria-label="İT icması, əsas səhifə"><span class="mark">İT</span><span class="lt"><b>İT icması</b><small>Soruş! Paylaş! Kömək et!</small></span></a>
+ <form class="search" role="search" id="sform"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input id="q" type="search" placeholder="Müzakirələrdə axtarış..." autocomplete="off" aria-label="Müzakirələrdə axtarış"></form>
+ <div class="hr" id="hr"></div>
+</div></header>
+<div class="wrap layout"><aside id="side" class="side" aria-label="Naviqasiya"></aside><main id="main"></main><aside id="aside" class="aside"></aside></div>
+<footer class="wrap foot">İT icması · Soruş! Paylaş! Kömək et! · Hesab və yazılar yalnız bu brauzerdə saxlanılır.</footer>
+<div id="modal"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={
+ up:'<path d="M12 5l7 9H5z"/>',down:'<path d="M12 19l-7-9h14z"/>',
+ comment:'<path d="M4 5h16v11H9l-5 4z"/>',bookmark:'<path d="M6 4h12v17l-6-4-6 4z"/>',
+ bell:'<path d="M6 17v-6a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/>',
+ flag:'<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',check:'<path d="M5 12l5 5 9-10"/>',
+ heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+ shield:'<path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z"/>',
+ fire:'<path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>',
+ home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',trash:'<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>',
+ reply:'<path d="M10 8L4 13l6 5v-3c6 0 9 1 10 5 0-6-3-9-10-9z"/>',
+ pin:'<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v8"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3A4 4 0 0011 18.7l1-1"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>'
+};
+const ic=(n,c)=>'<svg class="ic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';
+
+/* ---------- storage ---------- */
+const KEY='itc_data_v1',PKEY='itc_prefs_v1',SKEY='itc_session_v1';
+const mem={};
+function lsGet(k){try{const v=localStorage.getItem(k);return v==null?(mem[k]==null?null:mem[k]):v}catch(e){return mem[k]==null?null:mem[k]}}
+function lsSet(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
+function uid2(p){return p+Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3)}
+
+/* ---------- categories ---------- */
+const CATS=[
+ {id:'prog',name:'Proqramlaşdırma',hue:215,desc:'Kod, alqoritmlər, dillər və çərçivələr'},
+ {id:'ai',name:'Süni intellekt',hue:268,desc:'Maşın öyrənməsi, neyron şəbəkələri və süni intellekt vasitələri'},
+ {id:'kiber',name:'Kibertəhlükəsizlik',hue:0,desc:'Təhlükəsizlik, şifrələmə və məlumatların qorunması'},
+ {id:'aparat',name:'Aparat təminatı',hue:35,desc:'Kompüter komponentləri, noutbuklar və şəbəkə avadanlığı'},
+ {id:'proqram',name:'Proqram təminatı',hue:160,desc:'Əməliyyat sistemləri, tətbiqlər və alətlər'},
+ {id:'karyera',name:'İT karyera',hue:190,desc:'Müsahibə, CV, təcrübə və peşə inkişafı'},
+ {id:'umumi',name:'Ümumi İT',hue:240,desc:'Digər İT mövzuları və ümumi müzakirələr'}
+];
+const CAT=id=>CATS.find(c=>c.id===id);
+const catColor=c=>'hsl('+c.hue+' 80% 62%)';
+
+/* ---------- Quick Etiquette data ---------- */
+const QE=[
+ {g:'Salamlaşma',t:['Salam!','Hər kəsə salam!','Hər vaxtınız xeyir!']},
+ {g:'Xahiş',t:['Zəhmət olmasa, kömək edə bilərsiniz?','Mümkünsə, bir az ətraflı izah edərdiniz?','Əvvəlcədən təşəkkür edirəm.']},
+ {g:'Cavab',t:['Məmnuniyyətlə kömək edərəm.','Məncə, problemin səbəbi...','Bu üsulu yoxlamağınızı tövsiyə edərdim.']},
+ {g:'Razılaşma',t:['Sizinlə tamamilə razıyam.','Çox yaxşı izah etmisiniz.']},
+ {g:'Fərqli fikir',t:['Fikrinizə hörmətlə yanaşıram, lakin...','Mən bu məsələyə bir qədər fərqli yanaşıram.']},
+ {g:'Təşəkkür və üzrxahlıq',t:['Köməyiniz üçün təşəkkür edirəm!','Yanlış anlaşılmaya görə üzr istəyirəm.','Səhvimi düzəltdiyiniz üçün minnətdaram.']}
+];
+const TIPS=[
+ 'Sual verərkən problemi və artıq sınadığınız həlləri qısaca yazın.',
+ 'Cavab aldıqdan sonra təşəkkür edin və sualı həll olunmuş kimi işarələyin.',
+ 'Razı deyilsinizsə, şəxsi deyil, fikri tənqid edin.',
+ 'Kod göstərmək üçün üç tərs dırnaq işarəsindən istifadə edin.',
+ 'Paylaşmazdan əvvəl kod nümunələrindən parol və şəxsi məlumatları silin.'
+];
+
+//#A-start
+const FM={'ə':'e','ı':'i','ö':'o','ü':'u','ş':'s','ç':'c','ğ':'g'};
+function fold(s){return String(s).toLocaleLowerCase('az').replace(/̇/g,'').replace(/[əıöüşçğ]/g,c=>FM[c])}
+function words(s){return ' '+fold(s).replace(/[^a-z0-9]+/g,' ').trim()+' '}
+const RUDE=[
+ {p:['heç nə bilmirsən','heç nə bilmirsiniz','heç nə başa düşmürsən','heç nə başa düşmürsünüz'],s:'Düşünürəm ki, bu məsələyə bir qədər fərqli yanaşmaq olar.'},
+ {r:['axmaq','səfeh','beyinsiz','ağılsız','cahil'],p:['gic','gicsən','gicsiniz','dəlisən'],s:'Fikrinizlə razı deyiləm, lakin səbəblərini sakit şəkildə izah etməyə hazıram.'},
+ {r:['cəfəngiyyat','zibil'],p:['boş danışırsan','boş danışırsınız','mənasız danışırsan'],s:'Bu yanaşmada bəzi çatışmazlıqlar görürəm. Gəlin birlikdə nəzərdən keçirək.'},
+ {p:['sus','lal ol','çıx get'],s:'Zəhmət olmasa, mövzuya qayıdaq və fikirlərimizi sakit tonda bölüşək.'},
+ {p:['səndən heç nə çıxmaz','sən bacarmazsan','sənlik deyil'],s:'Təcrübə qazandıqca bu mövzuda daha rahat olacaqsınız. Kömək etməyə hazıram.'},
+ {p:['yalan danışırsan','yalançısan'],s:'Bu məlumatın düzgünlüyünə şübhə ilə yanaşıram. Mənbəni paylaşa bilərsinizmi?'}
+].map(x=>({p:(x.p||[]).map(w=>' '+words(w).trim()+' '),r:(x.r||[]).map(fold),s:x.s}));
+const SHOUT='Fikrinizi sakit tonda ifadə etsəniz, bir-birimizi daha yaxşı başa düşərik.';
+function analyze(text){
+  const sents=String(text).match(/[^.!?\n]+[.!?]*/g)||[];
+  for(const s of sents){
+    if(!s.trim())continue;
+    const w=words(s),toks=w.trim().split(' ');
+    for(const x of RUDE){
+      if(x.p.some(ph=>w.includes(ph))||x.r.some(r=>toks.some(t=>t.startsWith(r))))return{sentence:s,suggestion:x.s};
+    }
+    const letters=s.replace(/[^\p{L}]/gu,'');
+    if(letters.length>=10&&s.toLocaleUpperCase('az').replace(/[^\p{L}]/gu,'')===letters&&s.toLocaleLowerCase('az')!==s)return{sentence:s,suggestion:SHOUT};
+  }
+  return null;
+}
+//#A-end
+
+/* ---------- seed data ---------- */
+function seed(){
+  const H=3600e3,now=Date.now();
+  const vs=n=>{const o={};for(let i=1;i<=n;i++)o['s'+i]=1;return o};
+  const lk=n=>Array.from({length:n},(_,i)=>'s'+(i+1));
+  const users=[
+   {id:'u0',name:'İT_icması',bio:'İT icması komandası: icmanı sizinlə birlikdə qururuq.',joined:now-60*24*H},
+   {id:'u1',name:'Aysel_Dev',bio:'Backend developer. Python və Go ilə işləyirəm, bilik bölüşməyi sevirəm.',joined:now-50*24*H},
+   {id:'u2',name:'Rauf_IT',bio:'İT üzrə 2-ci kurs tələbəsi. Yeni şeylər öyrənməyi sevirəm.',joined:now-40*24*H},
+   {id:'u3',name:'Nigar_Sec',bio:'Kibertəhlükəsizlik həvəskarı. CTF yarışmalarında iştirak edirəm.',joined:now-35*24*H},
+   {id:'u4',name:'Elvin_HW',bio:'Sistem administratoru. Serverlər və şəbəkə avadanlıqları ilə maraqlanıram.',joined:now-30*24*H},
+   {id:'u5',name:'Leyla_AI',bio:'Süni intellekt və data science mövzularını araşdırıram.',joined:now-20*24*H}
+  ].map(u=>Object.assign({saved:[]},u));
+  const C=(id,a,t,par,ago,likes)=>({id,authorId:a,text:t,parentId:par||null,created:now-ago*H,likes:lk(likes||0)});
+  const posts=[
+   {id:'p0',title:'İT icmasına xoş gəlmisiniz',cat:'umumi',authorId:'u0',created:now-90*H,isQuestion:false,pinned:true,votes:vs(24),
+    body:'Salam, hər kəsə! Bu platforma İT tələbələri, proqramçılar və texnologiya həvəskarları üçün yaradılıb. Məqsədimiz sual verməyi, kömək etməyi və bir-birimizə hörmətlə yanaşmağı asanlaşdırmaqdır.\n\nQuick Etiquette: şərh yazarkən hazır nəzakətli ifadələrdən istifadə edə bilərsiniz. Bu funksiya könüllüdür və istənilən vaxt söndürülə bilər.\n\nİcma qaydaları ilə tanış olmağı unutmayın. Sualınıza cavab aldıqdan sonra təşəkkür edin və onu həll olunmuş kimi işarələyin.',
+    comments:[C('c0a','u2','Çox faydalı təşəbbüsdür. Hazır ifadələr xüsusilə yeni başlayanlar üçün rahatdır.',null,80,3)]},
+   {id:'p1',title:'Python-da böyük siyahını necə daha sürətli çeşidləmək olar?',cat:'prog',authorId:'u2',created:now-5*H,isQuestion:true,solved:true,bestId:'c1',votes:vs(12),
+    body:'Salam! Təxminən 1 milyon elementdən ibarət siyahını çeşidləyirəm və proqram çox yavaş işləyir. Aşağıdakı kimi yazmışam:\n\n```\nnetice = []\nfor x in data:\n    netice.append(x)\n    netice.sort()\n```\n\nZəhmət olmasa, necə sürətləndirə biləcəyimi izah edə bilərsiniz? Əvvəlcədən təşəkkür edirəm.',
+    comments:[
+     C('c1','u1','Salam! Məncə, problemin səbəbi hər addımda siyahını yenidən çeşidləməyinizdir. Bu, sort() metodunu yüz minlərlə dəfə çağırmaq deməkdir.\n\nSiyahını yalnız bir dəfə çeşidləyin:\n```\nnetice = sorted(data)\n```\nBu üsulu yoxlamağınızı tövsiyə edərdim.',null,4,9),
+     C('c2','u2','Çox sağ olun, işlədi! Proqram bir neçə saniyəyə qaçdı. Köməyiniz üçün təşəkkür edirəm!','c1',3,4),
+     C('c3','u3','Əlavə olaraq, yalnız ən kiçik elementlər lazımdırsa, heapq.nsmallest funksiyasına da baxa bilərsiniz.',null,2,2)]},
+   {id:'p2',title:'Maşın öyrənməsinə sıfırdan başlamaq üçün hansı yol xəritəsini tövsiyə edərsiniz?',cat:'ai',authorId:'u5',created:now-20*H,isQuestion:true,solved:false,votes:vs(8),
+    body:'Hər kəsə salam! İT üzrə birinci kurs tələbəsiyəm və maşın öyrənməsinə maraq göstərirəm. Riyaziyyat və Python biliklərim orta səviyyədədir. Mümkünsə, bir az ətraflı izah edərdiniz: əvvəlcə nədən başlamalıyam?',
+    comments:[
+     C('c4','u2','Məmnuniyyətlə kömək edərəm. Əvvəlcə Python, NumPy və Pandas ilə rahat olun, sonra xətti reqressiya və təsnifat kimi əsas alqoritmlərə keçin. Kiçik layihələr üzərində işləmək çox kömək edir.',null,18,5),
+     C('c5','u1','Sizinlə tamamilə razıyam. Mən də kiçik data analizi layihələri ilə başlamışdım.','c4',16,1)]},
+   {id:'p3',title:'Ev Wi-Fi şəbəkəsini təhlükəsiz etmək üçün hansı addımları atmalıyam?',cat:'kiber',authorId:'u3',created:now-30*H,isQuestion:true,solved:false,votes:vs(6),
+    body:'Salam! Ailəmizin Wi-Fi routerində hələ də fabrik parolu var. WPA3, qonaq şəbəkəsi və firmware yenilənməsi barədə nə tövsiyə edirsiniz?',
+    comments:[C('c6','u4','Hər vaxtınız xeyir! Əvvəlcə router admin parolunu dəyişin, sonra WPA2 və ya WPA3 aktiv edin, WPS funksiyasını söndürün və firmware-i yeniləyin. Qonaq şəbəkəsi də yaxşı fikirdir.',null,28,4)]},
+   {id:'p4',title:'Tələbə noutbuku üçün SSD yoxsa HDD seçməliyəm?',cat:'aparat',authorId:'u2',created:now-50*H,isQuestion:true,solved:true,bestId:'c7',votes:vs(9),
+    body:'Büdcəm məhduddur. Əsasən kod yazacağam və bir neçə virtual maşın işlədəcəyəm. Sizcə hansı daha məntiqlidir?',
+    comments:[C('c7','u3','SSD seçin. Sistemin açılma və proqram yüklənmə sürəti ciddi şəkildə fərqlənir. 512 GB kifayət edə bilər, virtual maşınlar üçün isə xarici disk əlavə edin.',null,48,6)]},
+   {id:'p5',title:'Linux paylanması seçimi: Ubuntu, Fedora yoxsa Linux Mint?',cat:'proqram',authorId:'u1',created:now-72*H,isQuestion:false,votes:vs(7),
+    body:'Yeni başlayanlar üçün hansı paylanmanı tövsiyə edərdiniz? Mən Ubuntu-nu stabilliyinə görə seçirəm, amma fərqli təcrübələri eşitmək istərdim.',
+    comments:[
+     C('c8','u2','Fikrinizə hörmətlə yanaşıram, lakin yeni başlayanlar üçün Mint daha rahat ola bilər.',null,70,3),
+     C('c9','u1','Əsaslı fikirdir, təşəkkür edirəm. Mint-i də sınayacağam.','c8',68,1)]},
+   {id:'p6',title:'Junior developer müsahibəsinə necə hazırlaşmalı?',cat:'karyera',authorId:'u5',created:now-96*H,isQuestion:true,solved:false,votes:vs(11),
+    body:'İlk müsahibəm bir həftəyə var. Alqoritmlərə, yoxsa layihələrimi izah etməyə daha çox vaxt ayırım?',
+    comments:[C('c10','u3','Hər ikisinə vaxt ayırın, amma layihələrinizi aydın izah etməyi mütləq məşq edin. Müsahibə edənlər çox vaxt düşüncə tərzinizə baxır.',null,90,5)]},
+   {id:'p7',title:'Hansı kod redaktorundan istifadə edirsiniz: VS Code, JetBrains yoxsa Neovim?',cat:'umumi',authorId:'u2',created:now-140*H,isQuestion:false,votes:vs(5),
+    body:'Hamınıza salam! İşinizdə hansı redaktoru seçmisiniz və niyə? Əlavə pluginlər tövsiyə etsəniz, sevinərəm.',
+    comments:[
+     C('c11','u4','Mən VS Code istifadə edirəm. Genişləndirmə bazası çox zəngindir.',null,130,2),
+     C('c12','u1','Python üçün PyCharm mənə daha rahat gəlir.',null,120,1)]}
+  ];
+  posts.forEach(p=>{p.saved=undefined;delete p.saved;if(p.solved===undefined)p.solved=false;if(p.bestId===undefined)p.bestId=null;if(!p.pinned)p.pinned=false});
+  return{users,posts,notifs:[],reports:[]};
+}
+let DB=(function(){
+  const raw=lsGet(KEY);
+  if(raw){try{const d=JSON.parse(raw);if(d&&Array.isArray(d.posts)&&Array.isArray(d.users))return d}catch(e){}}
+  const d=seed();lsSet(KEY,JSON.stringify(d));return d;
+})();
+function save(){lsSet(KEY,JSON.stringify(DB))}
+(function(){let ch=false;
+  DB.users.forEach(u=>{if(u.id==='u0'&&u.name==='IT_COMMUNITY'){u.name='İT_icması';u.bio='İT icması komandası: icmanı sizinlə birlikdə qururuq.';ch=true}});
+  DB.posts.forEach(p=>{if(p.id==='p0'&&p.title==='IT COMMUNITY-yə xoş gəlmisiniz'){p.title='İT icmasına xoş gəlmisiniz';ch=true}});
+  if(ch)save();
+})();
+let prefs=(function(){try{const p=JSON.parse(lsGet(PKEY)||'null');if(p)return Object.assign({qe:true,polite:true},p)}catch(e){}return{qe:true,polite:true}})();
+function savePrefs(){lsSet(PKEY,JSON.stringify(prefs))}
+/* ---------- state & helpers ---------- */
+const state={sort:'yeni',status:'hami',q:'',qeTab:0,panel:null,modal:null,replyTo:null,revealed:new Set()};
+const drafts={},dismissed=new Set(),politeState={};
+const U=id=>DB.users.find(u=>u.id===id);
+const P=id=>DB.posts.find(p=>p.id===id);
+const uname=id=>(U(id)||{}).name||'Silinmiş istifadəçi';
+const me=()=>{const id=lsGet(SKEY);return id?U(id)||null:null};
+const score=p=>Object.values(p.votes||{}).reduce((a,b)=>a+b,0);
+const short=(s,n)=>{s=String(s);n=n||60;return s.length>n?s.slice(0,n-1)+'…':s};
+function fmtDate(ts){const d=new Date(ts),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()}
+function ago(ts){
+  const s=Math.max(0,(Date.now()-ts)/1000);
+  if(s<60)return 'indicə';
+  if(s<3600)return Math.floor(s/60)+' dəq əvvəl';
+  if(s<86400)return Math.floor(s/3600)+' saat əvvəl';
+  if(s<2592000)return Math.floor(s/86400)+' gün əvvəl';
+  return fmtDate(ts);
+}
+function hue(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h}
+function avatar(id,cls){
+  const n=uname(id);const l=n.charAt(0).toLocaleUpperCase('az');
+  return '<span class="av '+(cls||'')+'" style="background:hsl('+hue(n)+' 55% 38%)" aria-hidden="true">'+esc(l)+'</span>';
+}
+function fmt(t){
+  const inl=s=>s.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\n/g,'<br>');
+  const e=esc(t);let out='',last=0,m;const re=/```([\s\S]*?)```/g;
+  while((m=re.exec(e))){out+=inl(e.slice(last,m.index))+'<pre><code>'+m[1].replace(/^\n/,'')+'</code></pre>';last=re.lastIndex}
+  return out+inl(e.slice(last));
+}
+function snippet(b){const s=b.replace(/```[\s\S]*?```/g,' ').replace(/\s+/g,' ').trim();return s.length>200?s.slice(0,199)+'…':s}
+function trendScore(p){const age=(Date.now()-p.created)/3600e3;return(score(p)+2*p.comments.length+3)/Math.pow(age+2,1.2)}
+function rep(uid){
+  let r=0;
+  DB.posts.forEach(p=>{
+    if(p.authorId===uid)r+=Math.max(0,score(p));
+    p.comments.forEach(c=>{if(c.authorId===uid){r+=(c.likes||[]).length;if(p.bestId===c.id)r+=15}});
+  });
+  return r;
+}
+function notify(uid,text,postId,key){
+  if(!uid)return;
+  if(key&&DB.notifs.some(n=>n.key===key))return;
+  DB.notifs.unshift({id:uid2('n'),userId:uid,text,postId:postId||null,time:Date.now(),read:false,key:key||null});
+  if(DB.notifs.length>200)DB.notifs.length=200;
+}
+function route(){
+  const h=location.hash.slice(1)||'ana';const i=h.indexOf('-');
+  let name=i<0?h:h.slice(0,i);const arg=i<0?'':h.slice(i+1);
+  if(!['ana','kat','post','profil','qaydalar','saxlanilanlar','trend'].includes(name))name='ana';
+  return{name,arg};
+}
+let toastT=null;
+function toast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},3200)}
+function needLogin(msg){toast(msg||'Bu əməliyyat üçün daxil olmalısınız.');state.modal={type:'auth',tab:'login'};renderModal()}
+
+/* ---------- header, side, aside ---------- */
+function renderHeader(){
+  const u=me();
+  const unread=u?DB.notifs.filter(n=>n.userId===u.id&&!n.read).length:0;
+  let h='<button class="btn primary newpost" data-act="new-post" aria-label="Yeni yazı">'+ic('plus')+'<span>Yeni yazı</span></button>';
+  if(u){
+    h+='<button class="icon-btn" data-act="notif-toggle" title="Bildirişlər" aria-label="Bildirişlər" aria-expanded="'+(state.panel==='notif')+'">'+ic('bell')+(unread?'<span class="badge-n">'+unread+'</span>':'')+'</button>';
+    h+='<button class="icon-btn" data-act="user-menu" title="Profil və menyu" aria-label="İstifadəçi menyusu" aria-expanded="'+(state.panel==='user')+'">'+avatar(u.id,'sm')+'</button>';
+  }else{
+    h+='<button class="btn" data-act="open-auth" data-tab="login">Daxil ol</button><button class="btn reg-b" data-act="open-auth" data-tab="register">Qeydiyyat</button>';
+  }
+  if(u&&state.panel==='notif'){
+    const list=DB.notifs.filter(n=>n.userId===u.id).slice(0,30);
+    h+='<div class="panel" role="region" aria-label="Bildirişlər"><h4>Bildirişlər'+(unread?'<button class="act" data-act="notif-readall">Hamısını oxunmuş et</button>':'')+'</h4>';
+    h+=list.length?list.map(n=>'<button class="pi '+(n.read?'':'unread')+'" data-act="notif-open" data-id="'+n.id+'">'+esc(n.text)+'<small>'+ago(n.time)+'</small></button>').join(''):'<div class="empty-s">Hələ bildiriş yoxdur.</div>';
+    h+='</div>';
+  }
+  if(u&&state.panel==='user'){
+    h+='<div class="panel" role="menu"><h4>'+esc(u.name)+'</h4><a class="pi" href="#profil-'+u.id+'" data-act="close-panel">Profilim</a><a class="pi" href="#saxlanilanlar" data-act="close-panel">Saxlanılanlar</a><button class="pi" data-act="logout">Çıxış</button></div>';
+  }
+  $('hr').innerHTML=h;
+}
+function renderSide(){
+  const r=route();
+  const cnt=id=>DB.posts.filter(p=>p.cat===id).length;
+  const nav=[['ana','home','Əsas səhifə'],['trend','fire','Trend'],['saxlanilanlar','bookmark','Saxlanılanlar'],['qaydalar','shield','İcma qaydaları']];
+  let h='<nav class="nav" aria-label="Əsas bölmələr">'+nav.map(n=>'<a class="nl '+(r.name===n[0]?'on':'')+'" href="#'+n[0]+'">'+ic(n[1])+n[2]+'</a>').join('')+'</nav>';
+  h+='<div class="side-title">Kateqoriyalar</div><nav class="cats" aria-label="Kateqoriyalar">'+CATS.map(c=>'<a class="nl '+(r.name==='kat'&&r.arg===c.id?'on':'')+'" href="#kat-'+c.id+'"><span class="dot" style="background:'+catColor(c)+'"></span>'+esc(c.name)+'<span class="cnt">'+cnt(c.id)+'</span></a>').join('')+'</nav>';
+  $('side').innerHTML=h;
+}
+function renderAside(){
+  const top=DB.posts.slice().sort((a,b)=>trendScore(b)-trendScore(a)).slice(0,5);
+  const tip=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
+  let h='<section class="box"><h4>'+ic('fire')+' Trend müzakirələr</h4>'+top.map((p,i)=>'<div class="tr"><span class="no">'+(i+1)+'</span><div><a href="#post-'+p.id+'">'+esc(short(p.title,70))+'</a><small>'+score(p)+' səs · '+p.comments.length+' şərh</small></div></div>').join('')+'</section>';
+  h+='<section class="box tip"><h4>'+ic('spark')+' Günün etiket məsləhəti</h4><p>'+esc(tip)+'</p><a class="link" href="#qaydalar">İcma qaydalarına bax</a></section>';
+  $('aside').innerHTML=h;
+}
+
+/* ---------- feed ---------- */
+function vbtn(p,v,my){return '<button class="vbtn '+(my===v?'on':'')+'" data-act="vote" data-id="'+p.id+'" data-v="'+v+'" aria-pressed="'+(my===v)+'" aria-label="'+(v>0?'Səs ver':'Səsi azalt')+'" title="'+(v>0?'Səs ver':'Səsi azalt')+'">'+ic(v>0?'up':'down')+'</button>'}
+function catChip(c){return '<a class="chip" href="#kat-'+c.id+'"><span class="dot" style="background:'+catColor(c)+'"></span>'+esc(c.name)+'</a>'}
+function solvedBadge(p){return p.isQuestion?(p.solved?'<span class="badge ok">'+ic('check')+'Həll olunub</span>':'<span class="badge q">Sual</span>'):''}
+function cardHTML(p){
+  const u=me(),my=u?(p.votes[u.id]||0):0,saved=u&&(u.saved||[]).includes(p.id);
+  return '<article class="card"><div class="vcol">'+vbtn(p,1,my)+'<span class="sc" aria-label="Xal">'+score(p)+'</span>'+vbtn(p,-1,my)+'</div><div class="cbody">'+
+   '<div class="meta">'+catChip(CAT(p.cat)||CATS[6])+(p.pinned?'<span class="badge pin">'+ic('pin')+'Sabitlənib</span>':'')+solvedBadge(p)+'<a class="au" href="#profil-'+p.authorId+'">'+esc(uname(p.authorId))+'</a><span>·</span><time>'+ago(p.created)+'</time></div>'+
+   '<h3><a href="#post-'+p.id+'">'+esc(p.title)+'</a></h3><p class="snip">'+esc(snippet(p.body))+'</p>'+
+   '<div class="cfoot"><a class="act" href="#post-'+p.id+'">'+ic('comment')+p.comments.length+' şərh</a><button class="act '+(saved?'on':'')+'" data-act="save" data-id="'+p.id+'">'+ic('bookmark','fl')+(saved?'Saxlanılıb':'Saxla')+'</button></div></div></article>';
+}
+function heroHTML(){
+  return '<section class="hero"><div><h2>Soruş! Paylaş! Kömək et!</h2><p>İT tələbələri, proqramçılar və texnologiya həvəskarları üçün nəzakətli müzakirə məkanı.</p></div><div class="hero-a"><button class="btn primary" data-act="open-auth" data-tab="register">Qeydiyyatdan keç</button><button class="btn" data-act="open-auth" data-tab="login">Daxil ol</button></div></section>';
+}
+function feedView(r){
+  const u=me();
+  let list=DB.posts.slice(),title='Əsas səhifə',sub='Ən son müzakirələr, suallar və paylaşımlar',sort=state.sort,catId=null;
+  if(r.name==='kat'){const c=CAT(r.arg);if(c){catId=c.id;list=list.filter(p=>p.cat===c.id);title=c.name;sub=c.desc}}
+  if(r.name==='trend'){title='Trend müzakirələr';sub='Ən çox diqqət çəkən yazılar';sort='trend'}
+  if(r.name==='saxlanilanlar'){
+    title='Saxlanılan yazılar';sub='Sonra oxumaq üçün işarələdiyiniz müzakirələr';
+    if(!u)return '<div class="phead"><div><h1>'+title+'</h1><p class="sub">'+sub+'</p></div></div><div class="empty"><b>Saxlanılan yazıları görmək üçün daxil olun</b>Hesabınız olduqda yazıları sonra oxumaq üçün saxlaya bilərsiniz.<br><button class="btn primary" data-act="open-auth" data-tab="login">Daxil ol</button></div>';
+    list=list.filter(p=>(u.saved||[]).includes(p.id));
+  }
+  const q=fold(state.q.trim());
+  if(q)list=list.filter(p=>fold(p.title+' '+p.body+' '+uname(p.authorId)+' '+p.comments.map(c=>c.text).join(' ')).includes(q));
+  if(state.status==='hell')list=list.filter(p=>p.isQuestion&&p.solved);
+  if(state.status==='acik')list=list.filter(p=>p.isQuestion&&!p.solved);
+  const pinFirst=!q&&sort==='yeni'&&r.name!=='saxlanilanlar';
+  list.sort((a,b)=>{
+    if(pinFirst&&a.pinned!==b.pinned)return a.pinned?-1:1;
+    if(sort==='cox')return score(b)-score(a);
+    if(sort==='trend')return trendScore(b)-trendScore(a);
+    return b.created-a.created;
+  });
+  let h='<div class="phead"><div><h1>'+esc(title)+'</h1><p class="sub">'+esc(sub)+'</p></div><button class="btn primary" data-act="new-post">'+ic('plus')+'Yeni yazı</button></div>';
+  if(!u&&r.name==='ana'&&!q)h=heroHTML()+h;
+  if(q)h+='<p class="sub" style="margin-bottom:10px">Axtarış nəticələri: «'+esc(state.q.trim())+'» · '+list.length+' nəticə <button class="act" data-act="clear-q">Təmizlə</button></p>';
+  h+='<div class="filters">';
+  if(r.name!=='trend')h+='<div class="seg-g" role="group" aria-label="Sıralama">'+[['yeni','Yeni'],['cox','Ən çox səs'],['trend','Trend']].map(s=>'<button class="sb '+(state.sort===s[0]?'on':'')+'" data-act="sort" data-val="'+s[0]+'">'+s[1]+'</button>').join('')+'</div>';
+  h+='<div class="seg-g" role="group" aria-label="Status">'+[['hami','Hamısı'],['hell','Həll olunmuş'],['acik','Həll olunmamış']].map(s=>'<button class="sb '+(state.status===s[0]?'on':'')+'" data-act="status" data-val="'+s[0]+'">'+s[1]+'</button>').join('')+'</div></div>';
+  if(!list.length){
+    h+='<div class="empty"><b>'+(q?'Heç nə tapılmadı':'Burada hələ yazı yoxdur')+'</b>'+(q?'Başqa açar sözlə yoxlayın və ya filtrləri dəyişin.':'İlk sualı və ya paylaşımı siz edin.')+'<br><button class="btn primary" data-act="new-post" data-cat="'+(catId||'')+'">'+ic('plus')+'Yeni yazı</button></div>';
+  }else h+='<div class="feed">'+list.map(cardHTML).join('')+'</div>';
+  return h;
+}
+
+/* ---------- composer / quick etiquette ---------- */
+function qeHTML(){
+  const g=QE[state.qeTab]||QE[0];
+  return '<div class="qe"><div class="qe-head"><b>Quick Etiquette</b><span>Hazır ifadəni seçin, sonra istədiyiniz kimi dəyişdirin və ya silin.</span></div>'+
+   '<div class="qe-tabs" role="tablist">'+QE.map((x,i)=>'<button type="button" role="tab" aria-selected="'+(i===state.qeTab)+'" class="qt '+(i===state.qeTab?'on':'')+'" data-act="qe-tab" data-g="'+i+'">'+esc(x.g)+'</button>').join('')+'</div>'+
+   '<div class="qe-chips">'+g.t.map(t=>'<button type="button" class="qc" data-act="qe-chip" data-t="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div></div>';
+}
+function composerHTML(key,ph,label,extra){
+  return '<div class="composer" data-key="'+key+'"><div class="comp-tools">'+
+   '<button type="button" class="tg qe-t '+(prefs.qe?'on':'')+'" data-act="qe-toggle" aria-pressed="'+prefs.qe+'">'+ic('spark')+'Quick Etiquette</button>'+
+   '<button type="button" class="tg pl-t '+(prefs.polite?'on':'')+'" data-act="polite-toggle" aria-pressed="'+prefs.polite+'">'+ic('shield')+'Nəzakətli təkliflər</button></div>'+
+   (prefs.qe?qeHTML():'')+
+   '<textarea class="cin" id="ta-'+key+'" rows="4" maxlength="3000" placeholder="'+esc(ph)+'" aria-label="'+esc(ph)+'">'+esc(drafts[key]||'')+'</textarea>'+
+   '<div class="polite" id="pl-'+key+'" hidden></div>'+
+   '<div class="comp-foot"><span class="hint">Ctrl+Enter ilə göndərin. Kod üçün ``` istifadə edin.</span><div style="display:flex;gap:8px;flex-wrap:wrap">'+(extra||'')+'<button class="btn primary" data-act="submit-comment" data-key="'+key+'">'+label+'</button></div></div></div>';
+}
+
+/* ---------- post page ---------- */
+function commentHTML(p,c,depth){
+  const u=me(),isOp=c.authorId===p.authorId,best=p.bestId===c.id;
+  const liked=u&&(c.likes||[]).includes(u.id);
+  const nrep=DB.reports.filter(r=>r.commentId===c.id).length;
+  const kids=commentsHTML(p,c.id,depth+1);
+  let body;
+  if(nrep>=3&&!state.revealed.has(c.id)){
+    body='<div class="cm-box hidden-cm">Bu şərh bir neçə şikayətə görə gizlədildi. <button class="act" data-act="reveal" data-c="'+c.id+'">Yenə də göstər</button></div>';
+  }else{
+    body='<div class="cm-box"><div class="cm-head">'+avatar(c.authorId,'sm')+'<a class="au" href="#profil-'+c.authorId+'">'+esc(uname(c.authorId))+'</a>'+(isOp?'<span class="badge op">Müəllif</span>':'')+(best?'<span class="badge best">'+ic('check')+'Ən yaxşı cavab</span>':'')+'<span>·</span><time>'+ago(c.created)+'</time></div><div class="cm-body">'+fmt(c.text)+'</div><div class="cm-actions">'+
+     '<button class="act '+(liked?'on':'')+'" data-act="like" data-c="'+c.id+'" aria-pressed="'+!!liked+'">'+ic('heart','fl')+((c.likes||[]).length||'')+' Bəyən</button>'+
+     '<button class="act" data-act="reply" data-c="'+c.id+'">'+ic('reply')+'Cavab ver</button>'+
+     (u&&p.isQuestion&&u.id===p.authorId&&c.authorId!==u.id?(best?'<button class="act on" data-act="unbest" data-c="'+c.id+'">'+ic('check')+'Seçimi geri götür</button>':'<button class="act" data-act="best" data-c="'+c.id+'">'+ic('check')+'Ən yaxşı cavab seç</button>'):'')+
+     (u&&c.authorId!==u.id?'<button class="act" data-act="report" data-c="'+c.id+'">'+ic('flag')+'Şikayət et</button>':'')+
+     (u&&c.authorId===u.id?'<button class="act dg" data-act="del-comment" data-c="'+c.id+'">'+ic('trash')+'Sil</button>':'')+
+     '</div></div>';
+  }
+  const rc=state.replyTo===c.id&&u?composerHTML('r'+c.id,'@'+uname(c.authorId)+' istifadəçisinə cavab yazın...','Cavabı göndər','<button class="btn" data-act="cancel-reply">Ləğv et</button>'):'';
+  return '<div class="cm '+(best?'isbest':'')+'" id="cm-'+c.id+'">'+body+rc+(kids?'<div class="cm-kids '+(depth>=3?'flat':'')+'">'+kids+'</div>':'')+'</div>';
+}
+function commentsHTML(p,parentId,depth){
+  const kids=p.comments.filter(c=>(c.parentId||null)===parentId);
+  kids.sort((a,b)=>{
+    if(!parentId&&(p.bestId===a.id)!==(p.bestId===b.id))return p.bestId===a.id?-1:1;
+    return a.created-b.created;
+  });
+  return kids.map(c=>commentHTML(p,c,depth)).join('');
+}
+function postView(id){
+  const p=P(id),u=me();
+  if(!p)return '<a class="back" href="#ana">'+ic('back')+'Əsas səhifə</a><div class="empty"><b>Bu yazı tapılmadı</b>Silinmiş ola bilər.</div>';
+  const my=u?(p.votes[u.id]||0):0,saved=u&&(u.saved||[]).includes(p.id),own=u&&u.id===p.authorId;
+  let h='<a class="back" href="#ana">'+ic('back')+'Əsas səhifə</a><article class="post"><div class="vcol">'+vbtn(p,1,my)+'<span class="sc">'+score(p)+'</span>'+vbtn(p,-1,my)+'</div><div class="cbody">'+
+   '<div class="meta">'+catChip(CAT(p.cat)||CATS[6])+(p.pinned?'<span class="badge pin">'+ic('pin')+'Sabitlənib</span>':'')+solvedBadge(p)+'</div>'+
+   '<h1>'+esc(p.title)+'</h1><div class="meta">'+avatar(p.authorId,'sm')+'<a class="au" href="#profil-'+p.authorId+'">'+esc(uname(p.authorId))+'</a><span>·</span><time>'+ago(p.created)+'</time>'+(p.edited?'<span>· redaktə edilib</span>':'')+'</div>'+
+   '<div class="ptext">'+fmt(p.body)+'</div><div class="cfoot" style="margin-top:12px">'+
+   '<button class="act '+(saved?'on':'')+'" data-act="save" data-id="'+p.id+'">'+ic('bookmark','fl')+(saved?'Saxlanılıb':'Saxla')+'</button>'+
+   '<button class="act" data-act="copy-link">'+ic('link')+'Linki kopyala</button>'+
+   (own?'<button class="act" data-act="edit-post" data-id="'+p.id+'">'+ic('edit')+'Redaktə et</button><button class="act dg" data-act="del-post" data-id="'+p.id+'">'+ic('trash')+'Sil</button>':'')+
+   (own&&p.isQuestion?(p.solved?'<button class="act on" data-act="unsolve" data-id="'+p.id+'">'+ic('check')+'Həll olunmuş işarəsini götür</button>':'<button class="act" data-act="solve" data-id="'+p.id+'">'+ic('check')+'Həll olunmuş kimi işarələ</button>'):'')+
+   '</div></div></article>';
+  h+='<section class="sect"><h2>Şərhlər <span class="n">('+p.comments.length+')</span></h2>';
+  h+=u?composerHTML('main','Şərhinizi yazın...','Şərh yaz',''):'<div class="empty"><b>Şərh yazmaq üçün daxil olun</b>Quick Etiquette ilə nəzakətli cavab yazmaq çox asandır.<br><button class="btn primary" data-act="open-auth" data-tab="login">Daxil ol</button></div>';
+  const cs=commentsHTML(p,null,0);
+  h+=cs?'<div>'+cs+'</div>':'<p class="sub" style="margin-top:14px">Hələ şərh yoxdur. İlk cavabı siz yazın.</p>';
+  return h+'</section>';
+}
+
+/* ---------- profile & rules ---------- */
+function profileView(id){
+  const t=U(id),u=me();
+  if(!t)return '<a class="back" href="#ana">'+ic('back')+'Əsas səhifə</a><div class="empty"><b>İstifadəçi tapılmadı</b></div>';
+  const posts=DB.posts.filter(p=>p.authorId===id).sort((a,b)=>b.created-a.created);
+  const cms=[];DB.posts.forEach(p=>p.comments.forEach(c=>{if(c.authorId===id)cms.push({p,c})}));
+  cms.sort((a,b)=>b.c.created-a.c.created);
+  const accepted=DB.posts.filter(p=>p.bestId&&(p.comments.find(c=>c.id===p.bestId)||{}).authorId===id).length;
+  const own=u&&u.id===id;
+  let h='<div class="prof">'+avatar(id,'lg')+'<div style="min-width:0;flex:1"><h1>'+esc(t.name)+'</h1><p class="sub">Qoşulub: '+fmtDate(t.joined)+'</p>'+
+   (own?'<label for="bio-ta">Haqqımda</label><textarea class="fi" id="bio-ta" rows="3" maxlength="200" style="min-height:70px">'+esc(t.bio||'')+'</textarea><button class="btn small primary" style="margin-top:8px" data-act="save-bio">Yadda saxla</button> <button class="btn small" data-act="logout">Çıxış</button>':'<p style="margin:8px 0 0">'+esc(t.bio||'Haqqında məlumat əlavə edilməyib.')+'</p>')+'</div></div>';
+  h+='<div class="stats"><div class="stat"><b>'+posts.length+'</b><span>Yazı</span></div><div class="stat"><b>'+cms.length+'</b><span>Şərh</span></div><div class="stat"><b>'+accepted+'</b><span>Qəbul edilən cavab</span></div><div class="stat"><b>'+rep(id)+'</b><span>Reputasiya</span></div></div>';
+  h+='<h2>Yazılar</h2>'+(posts.length?posts.map(p=>'<a class="mini" href="#post-'+p.id+'">'+esc(p.title)+'<small>'+ago(p.created)+' · '+score(p)+' səs · '+p.comments.length+' şərh</small></a>').join(''):'<p class="sub">Hələ yazı yoxdur.</p>');
+  h+='<h2 style="margin-top:20px">Şərhlər</h2>'+(cms.length?cms.slice(0,15).map(x=>'<a class="mini" href="#post-'+x.p.id+'">'+esc(short(x.c.text,140))+'<small>'+esc(short(x.p.title,70))+' · '+ago(x.c.created)+'</small></a>').join(''):'<p class="sub">Hələ şərh yoxdur.</p>');
+  return h;
+}
+function rulesView(){
+  const R=[
+   ['Hər istifadəçiyə hörmət edin','Qarşı tərəfin təcrübə səviyyəsindən asılı olmayaraq hər kəslə nəzakətlə ünsiyyət qurun.'],
+   ['Təhqir, hədə və təhqiramiz sözlərdən çəkinin','Təhqir, hədə-qorxu və təhqiramiz ifadələr qəbuledilməzdir.'],
+   ['Fikrinizi aydın və nəzakətlə ifadə edin','Sualı və ya cavabı başa düşülən şəkildə, lazımi təfərrüatlarla yazın.'],
+   ['Şəxsi deyil, fikri tənqid edin','Mübahisə fikrə yönəlməlidir. Müəllifin şəxsiyyətinə toxunmayın.'],
+   ['Fərqli fikirlərə hörmət edin','Texnologiyada çox vaxt bir neçə düzgün yol olur. Fərqli yanaşmaları dinləyin.'],
+   ['Spamdan çəkinin','Eyni mesajı təkrar-təkrar göndərməyin və icazəsiz reklam yerləşdirməyin.'],
+   ['Şəxsi məlumatları qoruyun','Parol, kart məlumatı, ünvan və telefon nömrəsi kimi məlumatları paylaşmayın.'],
+   ['Kömək edənlərə təşəkkür edin','Cavab aldıqdan sonra təşəkkür edin və sualı həll olunmuş kimi işarələyin.'],
+   ['Peşəkar onlayn ünsiyyəti qoruyun','Aydın dil, düzgün terminlər və hörmətli ton icmamızın əsasıdır.']
+  ];
+  let h='<div class="phead"><div><h1>İcma qaydaları</h1><p class="sub">İT icması hamı üçün təhlükəsiz və hörmətli məkan olmalıdır.</p></div></div><div class="rules">'+
+   R.map((r,i)=>'<div class="rule"><span class="no">'+(i+1)+'</span><div><b>'+r[0]+'</b><span>'+r[1]+'</span></div></div>').join('')+'</div>';
+  h+='<section class="sect box"><h4>'+ic('spark')+' Quick Etiquette nədir?</h4><p style="margin:0;color:var(--mute)">Şərh və ya cavab yazarkən hazır Azərbaycan dilində nəzakətli ifadələr göstərilir. İfadəyə klikləyin, mətn şərh sahəsinə əlavə olunur və siz onu dəyişə, genişləndirə və ya silə bilərsiniz. Funksiya könüllüdür və istənilən vaxt söndürülə bilər.</p></section>';
+  h+='<section class="box"><h4>'+ic('shield')+' Nəzakətli təkliflər</h4><p style="margin:0;color:var(--mute)">Mesajınız lazımsız sərt səslənərsə, daha mülayim variant təklif olunur. Adi fikir ayrılığı məhdudlaşdırılmır və mesajınız heç vaxt avtomatik dəyişdirilmir.</p><div class="ba"><div class="bad"><small>Sizin yazdığınız</small>Sən heç nə bilmirsən!</div><div class="good"><small>Təklif olunan</small>Düşünürəm ki, bu məsələyə bir qədər fərqli yanaşmaq olar.</div></div></section>';
+  h+='<section class="box"><h4>'+ic('flag')+' Qayda pozuntusunu bildirin</h4><p style="margin:0;color:var(--mute)">Qaydalara uyğun olmayan şərhin altındakı «Şikayət et» düyməsindən istifadə edin. Bir neçə şikayət alan şərh avtomatik gizlədilir.</p></section>';
+  return h;
+}
+/* ---------- modals ---------- */
+function modalShell(title,inner){
+  return '<div class="ov" data-act="ov-close"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mhead"><h2 id="mt">'+title+'</h2><button class="icon-btn" data-act="modal-close" aria-label="Bağla">'+ic('x')+'</button></div>'+inner+'</div></div>';
+}
+function renderModal(){
+  const m=state.modal,el=$('modal');
+  if(!m){el.innerHTML='';return}
+  let h='';
+  if(m.type==='auth'){
+    const reg=m.tab==='register';
+    h=modalShell(reg?'Qeydiyyat':'Daxil ol',
+     '<div class="seg-g" style="margin-bottom:4px"><button class="sb '+(reg?'':'on')+'" data-act="auth-tab" data-tab="login">Daxil ol</button><button class="sb '+(reg?'on':'')+'" data-act="auth-tab" data-tab="register">Qeydiyyat</button></div>'+
+     '<form data-form="auth" data-tab="'+(reg?'register':'login')+'" novalidate><label for="f-user">İstifadəçi adı</label><input type="text" id="f-user" name="user" maxlength="20" autocomplete="username" required>'+
+     '<label for="f-pass">Parol</label><input type="password" id="f-pass" name="pass" autocomplete="'+(reg?'new-password':'current-password')+'" required>'+
+     (reg?'<label for="f-pass2">Parolu təkrarlayın</label><input type="password" id="f-pass2" name="pass2" autocomplete="new-password" required>':'')+
+     '<p class="err" id="f-err" role="alert"></p><button class="btn primary wide" type="submit">'+(reg?'Qeydiyyatdan keç':'Daxil ol')+'</button></form>'+
+     '<p class="note">Hesab məlumatları yalnız bu brauzerdə saxlanılır. Parol şifrələnmiş şəkildə yadda qalır.</p>');
+  }else if(m.type==='post'){
+    const p=m.id?P(m.id):null;
+    h=modalShell(p?'Yazını redaktə et':'Yeni yazı',
+     '<form data-form="post" novalidate><label for="f-title">Başlıq</label><input type="text" id="f-title" name="title" maxlength="140" value="'+esc(p?p.title:'')+'" required>'+
+     '<label for="f-cat">Kateqoriya</label><select id="f-cat" name="cat">'+CATS.map(c=>'<option value="'+c.id+'"'+((p?p.cat:m.cat)===c.id?' selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select>'+
+     '<label for="ta-post">Mətn</label><div class="composer" data-key="post" style="margin-top:0"><div class="comp-tools">'+
+     '<button type="button" class="tg qe-t '+(prefs.qe?'on':'')+'" data-act="qe-toggle" aria-pressed="'+prefs.qe+'">'+ic('spark')+'Quick Etiquette</button>'+
+     '<button type="button" class="tg pl-t '+(prefs.polite?'on':'')+'" data-act="polite-toggle" aria-pressed="'+prefs.polite+'">'+ic('shield')+'Nəzakətli təkliflər</button></div>'+
+     (prefs.qe?qeHTML():'')+
+     '<textarea class="fi" id="ta-post" name="body" data-pol="1" maxlength="5000" required>'+esc(p?p.body:'')+'</textarea><div class="polite" id="pl-post" hidden></div></div>'+
+     '<label class="ck"><input type="checkbox" name="isq" '+((p?p.isQuestion:true)?'checked':'')+'> Bu bir sualdır (cavab seçilərək həll olunmuş kimi işarələnə bilər)</label>'+
+     '<p class="err" id="f-err" role="alert"></p><button class="btn primary wide" type="submit">'+(p?'Dəyişiklikləri saxla':'Paylaş')+'</button></form>');
+  }else if(m.type==='confirm'){
+    h=modalShell('Əminsiniz?','<p style="margin:0 0 16px">'+esc(m.msg)+'</p><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" data-act="modal-close">Ləğv et</button><button class="btn danger" data-act="confirm-yes">'+esc(m.label||'Sil')+'</button></div>');
+  }else if(m.type==='report'){
+    const rs=['Təhqir və ya aqressiv dil','Spam və ya reklam','Şəxsi məlumatların paylaşılması','Mövzudan kənar məzmun','Digər'];
+    h=modalShell('Şərhi şikayət et',
+     '<form data-form="report" novalidate><p style="margin:0 0 6px;color:var(--mute)">Şikayətin səbəbini seçin:</p>'+rs.map((r,i)=>'<label class="radio"><input type="radio" name="reason" value="'+esc(r)+'"'+(i===0?' checked':'')+'> '+r+'</label>').join('')+
+     '<label for="f-note">Əlavə qeyd (könüllü)</label><input type="text" id="f-note" name="note" maxlength="200"><p class="err" id="f-err" role="alert"></p><button class="btn primary wide" type="submit">Şikayəti göndər</button></form>');
+  }
+  el.innerHTML=h;
+  const f=el.querySelector('input[type=text],textarea');
+  if(f)setTimeout(()=>f.focus(),30);
+  if($('pl-post'))checkPolite('post');
+}
+function closeModal(){state.modal=null;renderModal()}
+
+/* ---------- render ---------- */
+function renderMain(){
+  const r=route();let h;
+  if(r.name==='post')h=postView(r.arg);
+  else if(r.name==='profil')h=profileView(r.arg);
+  else if(r.name==='qaydalar')h=rulesView();
+  else h=feedView(r);
+  $('main').innerHTML=h;
+  document.querySelectorAll('.composer').forEach(c=>checkPolite(c.dataset.key));
+}
+function render(){renderHeader();renderSide();renderAside();renderMain()}
+
+/* ---------- polite suggestions ---------- */
+function checkPolite(key){
+  const box=$('pl-'+key),ta=$('ta-'+key);
+  if(!box||!ta)return;
+  if(!prefs.polite){box.hidden=true;return}
+  const r=analyze(ta.value);
+  if(!r||dismissed.has(r.sentence.trim())){box.hidden=true;return}
+  politeState[key]=r;
+  box.hidden=false;
+  box.innerHTML='<div class="pl-title">'+ic('shield')+'Daha nəzakətli variant təklif edirik</div><p class="pl-orig">«'+esc(r.sentence.trim())+'»</p><p class="pl-sug">«'+esc(r.suggestion)+'»</p><div class="pl-actions"><button type="button" class="btn small primary" data-act="polite-use" data-key="'+key+'">Təklifi istifadə et</button><button type="button" class="btn small" data-act="polite-keep" data-key="'+key+'">Olduğu kimi saxla</button></div><p class="pl-note">Bu yalnız təklifdir. Mesajınız avtomatik dəyişdirilmir və istənilən halda göndərə bilərsiniz.</p>';
+}
+const pt={};
+function schedulePolite(key){clearTimeout(pt[key]);pt[key]=setTimeout(()=>checkPolite(key),450)}
+function syncComposers(){
+  document.querySelectorAll('.composer').forEach(c=>{
+    const q=c.querySelector('.qe-t'),p=c.querySelector('.pl-t'),ex=c.querySelector('.qe');
+    q.classList.toggle('on',prefs.qe);q.setAttribute('aria-pressed',prefs.qe);
+    p.classList.toggle('on',prefs.polite);p.setAttribute('aria-pressed',prefs.polite);
+    if(prefs.qe&&!ex)c.querySelector('.comp-tools').insertAdjacentHTML('afterend',qeHTML());
+    if(!prefs.qe&&ex)ex.remove();
+    checkPolite(c.dataset.key);
+  });
+}
+function insertPhrase(ta,text){
+  const val=ta.value;let s=ta.selectionStart,e=ta.selectionEnd;
+  if(s==null){s=e=val.length}
+  let ins=text;
+  if(s>0&&!/\s$/.test(val.slice(0,s)))ins=' '+ins;
+  if(e<val.length&&!/^\s/.test(val.slice(e)))ins+=' ';
+  ta.value=val.slice(0,s)+ins+val.slice(e);
+  const pos=s+ins.length;ta.focus();ta.setSelectionRange(pos,pos);
+}
+
+/* ---------- actions ---------- */
+function curPost(){const r=route();return r.name==='post'?P(r.arg):null}
+function removeComments(p,id){
+  const ids=[id];
+  for(let i=0;i<ids.length;i++)p.comments.forEach(c=>{if(c.parentId===ids[i]&&!ids.includes(c.id))ids.push(c.id)});
+  p.comments=p.comments.filter(c=>!ids.includes(c.id));
+  if(p.bestId&&ids.includes(p.bestId)){p.bestId=null;p.solved=false}
+}
+function submitComment(key){
+  const u=me();if(!u)return needLogin();
+  const ta=$('ta-'+key),p=curPost();if(!ta||!p)return;
+  const text=ta.value.trim();
+  if(!text){toast('Şərh boş ola bilməz.');return}
+  const last=p.comments.filter(c=>c.authorId===u.id).pop();
+  if(last&&last.text===text&&Date.now()-last.created<60000){toast('Eyni mesajı təkrar göndərməyin.');return}
+  const parentId=key==='main'?null:key.slice(1);
+  const parent=parentId?p.comments.find(c=>c.id===parentId):null;
+  const c={id:uid2('c'),authorId:u.id,text,parentId:parent?parent.id:null,created:Date.now(),likes:[]};
+  p.comments.push(c);
+  if(p.authorId!==u.id)notify(p.authorId,u.name+' yazınıza şərh yazdı: «'+short(text,50)+'»',p.id);
+  if(parent&&parent.authorId!==u.id&&parent.authorId!==p.authorId)notify(parent.authorId,u.name+' şərhinizə cavab yazdı: «'+short(text,50)+'»',p.id);
+  delete drafts[key];dismissed.clear();
+  if(parent)state.replyTo=null;
+  save();render();toast(parent?'Cavabınız göndərildi.':'Şərhiniz göndərildi.');
+}
+function act(a,el,ev){
+  const u=me(),d=el.dataset;
+  switch(a){
+   case 'vote':{
+    if(!u)return needLogin();
+    const p=P(d.id),v=+d.v;if(!p)return;
+    if(p.authorId===u.id){toast('Öz yazınıza səs verə bilməzsiniz.');return}
+    const cur=p.votes[u.id]||0;
+    if(cur===v)delete p.votes[u.id];else p.votes[u.id]=v;
+    if(v===1&&cur!==1)notify(p.authorId,u.name+' yazınıza səs verdi: «'+short(p.title,50)+'»',p.id,'v:'+u.id+':'+p.id);
+    save();render();break}
+   case 'like':{
+    if(!u)return needLogin();
+    const p=curPost();if(!p)return;const c=p.comments.find(x=>x.id===d.c);if(!c)return;
+    if(c.authorId===u.id){toast('Öz şərhinizi bəyənə bilməzsiniz.');return}
+    const i=c.likes.indexOf(u.id);
+    if(i>=0)c.likes.splice(i,1);else{c.likes.push(u.id);notify(c.authorId,u.name+' şərhinizi bəyəndi.',p.id,'l:'+u.id+':'+c.id)}
+    save();render();break}
+   case 'save':{
+    if(!u)return needLogin();
+    u.saved=u.saved||[];const i=u.saved.indexOf(d.id);
+    if(i>=0){u.saved.splice(i,1);toast('Saxlanılanlardan çıxarıldı.')}else{u.saved.push(d.id);toast('Yazı saxlanıldı.')}
+    save();render();break}
+   case 'sort':state.sort=d.val;renderMain();break;
+   case 'status':state.status=d.val;renderMain();break;
+   case 'clear-q':state.q='';$('q').value='';renderMain();break;
+   case 'new-post':
+    if(!u)return needLogin('Yazı paylaşmaq üçün daxil olmalısınız.');
+    {const r=route();state.modal={type:'post',cat:d.cat||(r.name==='kat'&&CAT(r.arg)?r.arg:'prog')};renderModal()}break;
+   case 'edit-post':state.modal={type:'post',id:d.id};renderModal();break;
+   case 'del-post':state.modal={type:'confirm',msg:'Bu yazı və bütün şərhləri silinəcək. Bu əməliyyat geri qaytarıla bilməz.',act:'del-post',arg:d.id};renderModal();break;
+   case 'del-comment':state.modal={type:'confirm',msg:'Bu şərh və ona yazılan cavablar silinəcək.',act:'del-comment',arg:d.c};renderModal();break;
+   case 'confirm-yes':{
+    const m=state.modal;if(!m)return;
+    if(m.act==='del-post'){const p=P(m.arg);if(p&&u&&p.authorId===u.id){DB.posts=DB.posts.filter(x=>x.id!==p.id);save();state.modal=null;renderModal();location.hash='#ana';render();toast('Yazı silindi.')}}
+    if(m.act==='del-comment'){const p=curPost(),c=p&&p.comments.find(x=>x.id===m.arg);if(c&&u&&c.authorId===u.id){removeComments(p,c.id);save();state.modal=null;renderModal();render();toast('Şərh silindi.')}}
+    break}
+   case 'solve':case 'unsolve':{
+    const p=P(d.id);if(!p||!u||p.authorId!==u.id)return;
+    p.solved=a==='solve';if(!p.solved)p.bestId=null;
+    save();render();toast(p.solved?'Sual həll olunmuş kimi işarələndi.':'Həll olunmuş işarəsi götürüldü.');break}
+   case 'best':case 'unbest':{
+    const p=curPost();if(!p||!u||p.authorId!==u.id)return;
+    const c=p.comments.find(x=>x.id===d.c);if(!c)return;
+    if(a==='best'){p.bestId=c.id;p.solved=true;notify(c.authorId,'Cavabınız «'+short(p.title,40)+'» sualında ən yaxşı cavab seçildi.',p.id,'b:'+c.id);toast('Ən yaxşı cavab seçildi.')}
+    else{p.bestId=null;p.solved=false}
+    save();render();break}
+   case 'reply':
+    if(!u)return needLogin();
+    state.replyTo=d.c;renderMain();
+    setTimeout(()=>{const t=$('ta-r'+d.c);if(t)t.focus()},20);break;
+   case 'cancel-reply':state.replyTo=null;renderMain();break;
+   case 'report':
+    if(!u)return needLogin();
+    if(DB.reports.some(r=>r.commentId===d.c&&r.by===u.id)){toast('Bu şərhi artıq şikayət etmisiniz.');return}
+    state.modal={type:'report',c:d.c};renderModal();break;
+   case 'reveal':state.revealed.add(d.c);renderMain();break;
+   case 'copy-link':
+    try{navigator.clipboard.writeText(location.href).then(()=>toast('Link kopyalandı.'),()=>toast('Linki ünvan sətrindən kopyalayın.'))}catch(e){toast('Linki ünvan sətrindən kopyalayın.')}break;
+   case 'save-bio':{const t=$('bio-ta');if(u&&t){u.bio=t.value.trim();save();toast('Profil yeniləndi.')}break}
+   case 'open-auth':case 'auth-tab':state.modal={type:'auth',tab:d.tab||'login'};renderModal();break;
+   case 'logout':lsSet(SKEY,'');state.panel=null;state.replyTo=null;render();toast('Hesabdan çıxdınız.');break;
+   case 'notif-toggle':state.panel=state.panel==='notif'?null:'notif';renderHeader();break;
+   case 'user-menu':state.panel=state.panel==='user'?null:'user';renderHeader();break;
+   case 'close-panel':state.panel=null;renderHeader();break;
+   case 'notif-readall':DB.notifs.forEach(n=>{if(u&&n.userId===u.id)n.read=true});save();renderHeader();break;
+   case 'notif-open':{
+    const n=DB.notifs.find(x=>x.id===d.id);
+    if(n){n.read=true;save();state.panel=null;if(n.postId&&P(n.postId)){if(location.hash==='#post-'+n.postId)render();else location.hash='#post-'+n.postId}else render()}
+    break}
+   case 'qe-toggle':prefs.qe=!prefs.qe;savePrefs();syncComposers();break;
+   case 'polite-toggle':prefs.polite=!prefs.polite;savePrefs();syncComposers();break;
+   case 'qe-tab':state.qeTab=+d.g;document.querySelectorAll('.qe').forEach(q=>{q.outerHTML=qeHTML()});break;
+   case 'qe-chip':{
+    const c=el.closest('.composer');if(!c)return;
+    const ta=c.querySelector('textarea');insertPhrase(ta,d.t);
+    drafts[c.dataset.key]=ta.value;checkPolite(c.dataset.key);break}
+   case 'polite-use':{
+    const ta=$('ta-'+d.key),r=politeState[d.key];if(!ta||!r)return;
+    const s=r.sentence.trim(),i=ta.value.indexOf(s);
+    if(i>=0){ta.value=ta.value.slice(0,i)+r.suggestion+ta.value.slice(i+s.length);drafts[d.key]=ta.value}
+    ta.focus();checkPolite(d.key);break}
+   case 'polite-keep':{const r=politeState[d.key];if(r)dismissed.add(r.sentence.trim());checkPolite(d.key);break}
+   case 'submit-comment':submitComment(d.key);break;
+   case 'modal-close':closeModal();break;
+   case 'ov-close':if(ev.target===el)closeModal();break;
+  }
+}
+
+/* ---------- auth & forms ---------- */
+async function hashPw(pw,salt){
+  try{
+    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw));
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  }catch(e){let h=5381;const s=salt+':'+pw;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'x'+(h>>>0).toString(16)}
+}
+async function doAuth(form){
+  const reg=form.dataset.tab==='register',un=form.elements.user.value.trim(),pw=form.elements.pass.value,err=$('f-err');
+  const fail=m=>{err.textContent=m};
+  if(!un||!pw)return fail('İstifadəçi adı və parolu daxil edin.');
+  if(reg){
+    if(!/^[\p{L}0-9_]{3,20}$/u.test(un))return fail('İstifadəçi adı 3-20 simvol olmalı, yalnız hərf, rəqəm və alt xətt ola bilər.');
+    if(pw.length<6)return fail('Parol ən azı 6 simvol olmalıdır.');
+    if(pw!==form.elements.pass2.value)return fail('Parollar eyni deyil.');
+    if(DB.users.some(x=>fold(x.name)===fold(un)))return fail('Bu istifadəçi adı artıq mövcuddur.');
+    const salt=uid2('s'),user={id:uid2('u'),name:un,salt,hash:await hashPw(pw,salt),bio:'',joined:Date.now(),saved:[]};
+    DB.users.push(user);
+    notify(user.id,'Xoş gəlmisiniz! İcma qaydaları ilə tanış olun və ilk sualınızı verin.',null);
+    save();lsSet(SKEY,user.id);
+    closeModal();render();toast('Xoş gəlmisiniz, '+un+'!');
+  }else{
+    const user=DB.users.find(x=>fold(x.name)===fold(un));
+    if(!user||!user.hash||user.hash!==await hashPw(pw,user.salt))return fail('İstifadəçi adı və ya parol yanlışdır.');
+    lsSet(SKEY,user.id);closeModal();render();toast('Yenidən xoş gəldiniz, '+user.name+'!');
+  }
+}
+function doPost(form){
+  const u=me();if(!u)return;
+  const err=$('f-err'),title=form.elements.title.value.trim(),body=form.elements.body.value.trim(),cat=form.elements.cat.value,isq=form.elements.isq.checked;
+  if(title.length<5)return err.textContent='Başlıq ən azı 5 simvol olmalıdır.';
+  if(body.length<10)return err.textContent='Mətn ən azı 10 simvol olmalıdır.';
+  const m=state.modal;
+  if(m.id){
+    const p=P(m.id);if(!p||p.authorId!==u.id)return;
+    Object.assign(p,{title,body,cat,isQuestion:isq,edited:Date.now()});
+    if(!isq){p.solved=false;p.bestId=null}
+    save();closeModal();render();toast('Yazı yeniləndi.');
+  }else{
+    if(DB.posts.some(p=>p.authorId===u.id&&p.title===title))return err.textContent='Eyni başlıqlı yazını təkrar paylaşmayın.';
+    const p={id:uid2('p'),title,body,cat,authorId:u.id,created:Date.now(),isQuestion:isq,solved:false,bestId:null,pinned:false,votes:{},comments:[]};
+    DB.posts.unshift(p);save();closeModal();location.hash='#post-'+p.id;render();toast('Yazınız paylaşıldı.');
+  }
+}
+function doReport(form){
+  const u=me();if(!u)return;
+  DB.reports.push({id:uid2('r'),commentId:state.modal.c,by:u.id,reason:form.elements.reason.value,note:form.elements.note.value.trim(),time:Date.now()});
+  save();closeModal();renderMain();toast('Şikayətiniz qəbul edildi. Təşəkkür edirik.');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-act]');
+  if(el){act(el.dataset.act,el,ev);return}
+  if(state.panel&&!ev.target.closest('.panel')){state.panel=null;renderHeader()}
+});
+document.addEventListener('submit',ev=>{
+  const f=ev.target.closest('form[data-form]');
+  if(!f){if(ev.target.id==='sform')ev.preventDefault();return}
+  ev.preventDefault();
+  const k=f.dataset.form;
+  if(k==='auth')doAuth(f);else if(k==='post')doPost(f);else if(k==='report')doReport(f);
+});
+document.addEventListener('input',ev=>{
+  const t=ev.target;
+  if(t.id==='q'){
+    state.q=t.value;
+    if(!['ana','kat','trend','saxlanilanlar'].includes(route().name))location.hash='#ana';else renderMain();
+    return;
+  }
+  if(t.classList.contains('cin')||t.dataset.pol){
+    const key=t.closest('.composer').dataset.key;drafts[key]=t.value;schedulePolite(key);
+  }
+});
+document.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'){if(state.modal)closeModal();else if(state.panel){state.panel=null;renderHeader()}}
+  if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)&&ev.target.classList&&ev.target.classList.contains('cin')){
+    ev.preventDefault();submitComment(ev.target.closest('.composer').dataset.key);
+  }
+});
+let lastPath='';
+window.addEventListener('hashchange',()=>{
+  state.panel=null;state.replyTo=null;
+  const r=route(),p=r.name+'-'+r.arg;
+  render();
+  if(p!==lastPath)window.scrollTo(0,0);
+  lastPath=p;
+});
+(function init(){const r=route();lastPath=r.name+'-'+r.arg;render()})();
+</script>
+
+</body></html>
